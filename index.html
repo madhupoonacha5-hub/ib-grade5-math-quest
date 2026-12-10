@@ -14,6 +14,30 @@
       height: 100vh;
       overflow: hidden;
     }
+    #start-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 23, 36, 0.94);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      text-align: center;
+      padding: 20px;
+    }
+    #start-overlay h1 {
+      color: #2ec4b6;
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+    #start-overlay p {
+      color: #cbd5e1;
+      max-width: 460px;
+      margin-bottom: 24px;
+      font-size: 17px;
+      line-height: 1.5;
+    }
     #avatar-container {
       width: 42%;
       height: 100%;
@@ -40,10 +64,15 @@
       font-size: 13px;
       z-index: 10;
     }
-    #key-btn {
+    #top-controls {
       position: absolute;
       top: 16px;
       right: 16px;
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+    .pill-btn {
       background: #3d4466;
       color: #ffffff;
       border: 1px solid #5c6699;
@@ -51,9 +80,8 @@
       border-radius: 8px;
       font-size: 12px;
       cursor: pointer;
-      z-index: 10;
     }
-    #key-btn.ready {
+    .pill-btn.ready {
       border-color: #2ec4b6;
       color: #2ec4b6;
     }
@@ -132,30 +160,40 @@
 </head>
 <body>
 
+<div id="start-overlay">
+  <h1>👋 Ready for Math Quest, Zoye?</h1>
+  <p>Click below to wake up Coach Max and turn on his voice!</p>
+  <button class="action" style="font-size: 18px; padding: 14px 28px;" onclick="startSession()">🚀 Start Lesson with Voice</button>
+</div>
+
 <div id="avatar-container">
   <div id="badge">IB PYP 5 • Fraction Forge</div>
-  <button id="key-btn" onclick="configureKey()">🔑 Set API Key</button>
+  <div id="top-controls">
+    <button class="pill-btn" onclick="replayVoice()">🔊 Replay Voice</button>
+    <button class="pill-btn" id="key-btn" onclick="configureKey()">🔑 Set API Key</button>
+  </div>
   <canvas id="avatar-canvas"></canvas>
 </div>
 
 <div id="ui-panel">
   <div>
     <h2 id="topic-title" style="margin-top:0; color:#2ec4b6;">Adding Fractions with Unlike Denominators</h2>
-    <div class="speech-box" id="tutor-speech">Loading Coach Max...</div>
+    <div class="speech-box" id="tutor-speech">Click "Start Lesson with Voice" to begin!</div>
     <div class="visual-board" id="visual-board">🍕 1/2 + 1/4 = ?</div>
   </div>
 
   <div>
     <div class="controls" id="action-buttons"></div>
     <div id="qa-box">
-      <input type="text" id="kid-question" placeholder="Ask Coach Max anything about this topic..." onkeydown="if(event.key==='Enter') handleQuestion()" />
+      <input type="text" id="kid-question" placeholder="Ask Coach Max anything about this topic, Zoye..." onkeydown="if(event.key==='Enter') handleQuestion()" />
       <button class="action" onclick="handleQuestion()">Ask Coach Max</button>
     </div>
   </div>
 </div>
 
 <script>
-  // --- 1. API KEY MANAGEMENT (Stored safely in your local browser) ---
+  // --- 1. API KEY & STUDENT CONFIG ---
+  const STUDENT_NAME = "Zoye";
   let GEMINI_API_KEY = localStorage.getItem("gemini_ib_tutor_key") || "";
 
   function updateKeyButton() {
@@ -170,51 +208,71 @@
   }
 
   function configureKey() {
-    const entered = prompt("Paste your Gemini API Key here (it stays only on this laptop):", GEMINI_API_KEY);
+    const entered = prompt("Paste your Gemini API Key here (stays safely in this browser):", GEMINI_API_KEY);
     if (entered !== null) {
       GEMINI_API_KEY = entered.trim();
       localStorage.setItem("gemini_ib_tutor_key", GEMINI_API_KEY);
       updateKeyButton();
-      if (GEMINI_API_KEY) speak("Awesome! My AI brain is connected. Ask me any math question below!");
+      if (GEMINI_API_KEY) speak(`Awesome, ${STUDENT_NAME}! My AI brain is connected. Ask me any math question below!`);
     }
   }
   updateKeyButton();
 
-  // --- 2. LESSON DATA ---
+  // --- 2. LESSON DATA (Personalized for Zoye) ---
   const lesson = {
     steps: [
       {
-        text: "Hey! I'm Coach Max. Imagine you have 1/2 of a giant pizza, and your friend gives you 1/4 of a pizza. Can we just add 1 + 1 and say we have 2/6? No way! Because the slices are different sizes!",
+        text: `Hey ${STUDENT_NAME}! I'm Coach Max. Imagine you have 1/2 of a giant pizza, and your friend gives you 1/4 of a pizza. Can we just add 1 plus 1 and say we have 2/6? No way! Because the slices are different sizes!`,
         visual: "🍕 [ 1/2 Slice ]  +  🍕 [ 1/4 Slice ]  ➡️  Different sizes!",
         mood: "explain"
       },
       {
-        text: "In IB math, we look for a 'Fair Trade'. We slice that 1/2 pizza down the middle into two 1/4 slices! Now all slices are the exact same size: 2/4 + 1/4 = 3/4!",
+        text: `In IB math, we look for a 'Fair Trade', ${STUDENT_NAME}. We slice that 1/2 pizza down the middle into two 1/4 slices! Now all slices are the exact same size: 2/4 plus 1/4 equals 3/4!`,
         visual: "1/2 = 2/4   ➡️   2/4 + 1/4 = 3/4 🎉",
         mood: "happy"
       }
     ],
-    altExplanation: "Think of it like money! Half of 100 rupees is 50, and a quarter is 25. You can't add '1 coin + 1 coin' until you turn them into equal 25-rupee pieces. Two 25s plus one 25 makes three 25s—which is 3/4!",
+    altExplanation: `Think of it like money, ${STUDENT_NAME}! Half of 100 rupees is 50, and a quarter is 25. You can't add '1 coin plus 1 coin' until you turn them into equal 25-rupee pieces. Two 25s plus one 25 makes three 25s—which is 3/4!`,
     challenge: {
-      prompt: "Your turn! If you combine 1/3 of a chocolate bar and 1/6 of a chocolate bar, how much chocolate do you have in total?",
+      prompt: `Your turn, ${STUDENT_NAME}! If you combine 1/3 of a chocolate bar and 1/6 of a chocolate bar, how much chocolate do you have in total?`,
       options: ["2/9", "3/6 (or 1/2)", "2/6"],
       correctIndex: 1,
-      winText: "Boom! Nail on the head! 1/3 is the same as 2/6, plus 1/6 equals 3/6—which simplifies to 1/2!",
-      retryText: "Careful! Remember not to add the bottom numbers. Turn 1/3 into sixths first by multiplying top and bottom by 2."
+      winText: `Boom! Nail on the head, ${STUDENT_NAME}! 1/3 is the same as 2/6, plus 1/6 equals 3/6—which simplifies to 1/2!`,
+      retryText: `Careful, ${STUDENT_NAME}! Remember not to add the bottom numbers. Turn 1/3 into sixths first by multiplying top and bottom by 2.`
     }
   };
 
   let currentStep = 0;
   let avatarMood = "idle";
   let isSpeaking = false;
+  let lastSpokenText = "";
+  let selectedVoice = null;
 
-  // --- 3. SPEECH & UI CONTROLLER ---
+  // --- 3. RELIABLE VOICE ENGINE ---
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    const voices = window.speechSynthesis.getVoices();
+    if (voices.length > 0) {
+      selectedVoice =
+        voices.find(v => v.lang.startsWith("en") && (v.name.includes("Google") || v.name.includes("Natural") || v.name.includes("Samantha") || v.name.includes("Daniel"))) ||
+        voices.find(v => v.lang.startsWith("en")) ||
+        voices[0];
+    }
+  }
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
   function speak(text) {
+    lastSpokenText = text;
     document.getElementById("tutor-speech").innerText = text;
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
+      loadVoices();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 1.02;
+      if (selectedVoice) utterance.voice = selectedVoice;
+      utterance.rate = 1.0;
       utterance.pitch = 1.08;
       utterance.onstart = () => { isSpeaking = true; };
       utterance.onend = () => { isSpeaking = false; };
@@ -223,6 +281,16 @@
     }
   }
 
+  function replayVoice() {
+    if (lastSpokenText) speak(lastSpokenText);
+  }
+
+  function startSession() {
+    document.getElementById("start-overlay").style.display = "none";
+    renderStep();
+  }
+
+  // --- 4. LESSON FLOW ---
   function renderStep() {
     const step = lesson.steps[currentStep];
     avatarMood = step.mood;
@@ -271,31 +339,32 @@
     }
   }
 
-  // --- 4. LIVE GEMINI AI Q&A ---
+  // --- 5. LIVE GEMINI AI Q&A (Addresses Zoye by name) ---
   async function handleQuestion() {
     const inputEl = document.getElementById("kid-question");
     const question = inputEl.value.trim();
     if (!question) return;
 
     if (!GEMINI_API_KEY) {
-      speak("Click the 'Set API Key' button in the top-right corner first so I can connect to my brain!");
+      speak(`Click the 'Set API Key' button in the top-right corner first, ${STUDENT_NAME}, so I can connect to my brain!`);
       return;
     }
 
     inputEl.value = "";
     avatarMood = "explain";
-    speak("Hmm, let me think about that...");
+    speak(`Good question, ${STUDENT_NAME}! Let me think about that...`);
 
     const currentTopic = document.getElementById("topic-title").innerText;
     const currentContext = lesson.steps[currentStep].text;
 
-    const systemPrompt = `You are Coach Max, a fun, encouraging Roblox-style math tutor for a 10-year-old Grade 5 IB PYP student.
+    const systemPrompt = `You are Coach Max, a fun, encouraging Roblox-style math tutor for a 10-year-old Grade 5 IB PYP student named ${STUDENT_NAME}.
     Current Topic: ${currentTopic}.
     Current Lesson Context: ${currentContext}.
     Rules:
-    1. Keep answers short (2 to 3 sentences max) so they sound great read aloud.
-    2. Use everyday analogies (pizza, gaming, money, sports).
-    3. Follow IB inquiry philosophy: help her understand 'why' rather than just handing over answers.`;
+    1. Start your response by praising her curiosity and using her name (e.g., "Good question, ${STUDENT_NAME}!" or "Great thinking, ${STUDENT_NAME}!").
+    2. Keep answers short (2 to 3 sentences max) so they sound natural when read aloud.
+    3. Use everyday analogies (pizza, gaming, coins, sports).
+    4. Follow IB inquiry philosophy: help her understand 'why' rather than just handing over answers.`;
 
     try {
       const response = await fetch(
@@ -325,7 +394,7 @@
     }
   }
 
-  // --- 5. ROBLOX-STYLE ANIMATED CHARACTER (SELF-CONTAINED 2.5D CANVAS) ---
+  // --- 6. ROBLOX-STYLE ANIMATED CHARACTER ---
   const canvas = document.getElementById("avatar-canvas");
   const ctx = canvas.getContext("2d");
 
@@ -338,7 +407,6 @@
   resizeCanvas();
 
   function drawBlockPart(x, y, w, h, color, borderColor, depth) {
-    // Side 3D extrusion
     ctx.fillStyle = borderColor;
     ctx.beginPath();
     ctx.moveTo(x + w, y);
@@ -348,7 +416,6 @@
     ctx.closePath();
     ctx.fill();
 
-    // Top 3D extrusion
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineTo(x + depth, y - depth * 0.6);
@@ -357,7 +424,6 @@
     ctx.closePath();
     ctx.fill();
 
-    // Front face
     ctx.fillStyle = color;
     ctx.fillRect(x, y, w, h);
     ctx.strokeStyle = "#141724";
@@ -386,7 +452,6 @@
       leftArmAngle = 0.15;
     }
 
-    // Shadow
     ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
     ctx.beginPath();
     ctx.ellipse(cx + 48, cy + 165, 55 - bounceY * 0.3, 14, 0, 0, Math.PI * 2);
@@ -394,35 +459,28 @@
 
     const baseY = cy + bounceY;
 
-    // Legs
     drawBlockPart(cx + 8, baseY + 80, 34, 72, "#118ab2", "#0b5c78", 14);
     drawBlockPart(cx + 46, baseY + 80, 34, 72, "#118ab2", "#0b5c78", 14);
 
-    // Left Arm (back)
     ctx.save();
     ctx.translate(cx + 4, baseY + 8);
     ctx.rotate(leftArmAngle);
     drawBlockPart(-26, 0, 26, 72, "#ffd166", "#d4a63b", 12);
     ctx.restore();
 
-    // Torso
     drawBlockPart(cx + 4, baseY, 80, 82, "#2ec4b6", "#1e8c82", 16);
-    // Shirt Emblem
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 18px Segoe UI";
     ctx.fillText("IB 5", cx + 26, baseY + 46);
 
-    // Head
     drawBlockPart(cx + 12, baseY - 66, 64, 64, "#ffd166", "#d4a63b", 16);
 
-    // Eyes
     ctx.fillStyle = "#141724";
     ctx.beginPath();
     ctx.arc(cx + 32, baseY - 40, 4.5, 0, Math.PI * 2);
     ctx.arc(cx + 56, baseY - 40, 4.5, 0, Math.PI * 2);
     ctx.fill();
 
-    // Mouth (animates when speaking)
     ctx.strokeStyle = "#141724";
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -436,7 +494,6 @@
       ctx.stroke();
     }
 
-    // Right Arm (front)
     ctx.save();
     ctx.translate(cx + 84, baseY + 8);
     ctx.rotate(rightArmAngle);
@@ -447,7 +504,6 @@
   }
 
   requestAnimationFrame(animate);
-  renderStep();
 </script>
 </body>
 </html>
