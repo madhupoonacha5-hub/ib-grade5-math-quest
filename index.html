@@ -17,7 +17,7 @@
     #start-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(20, 23, 36, 0.94);
+      background: rgba(20, 23, 36, 0.96);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -33,19 +33,20 @@
     }
     #start-overlay p {
       color: #cbd5e1;
-      max-width: 460px;
+      max-width: 480px;
       margin-bottom: 24px;
       font-size: 17px;
       line-height: 1.5;
     }
     #avatar-container {
-      width: 42%;
+      width: 38%;
       height: 100%;
       position: relative;
       background: radial-gradient(circle at center, #2b3252, #141724);
       display: flex;
       align-items: center;
       justify-content: center;
+      border-right: 2px solid #252a41;
     }
     canvas {
       width: 100%;
@@ -86,33 +87,173 @@
       color: #2ec4b6;
     }
     #ui-panel {
-      width: 58%;
-      padding: 32px;
+      width: 62%;
+      padding: 24px 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       box-sizing: border-box;
       overflow-y: auto;
     }
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .nav-tab {
+      background: #252a41;
+      color: #cbd5e1;
+      border: 1px solid #3d4466;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-tab.active {
+      background: #2ec4b6;
+      color: #0f172a;
+      border-color: #2ec4b6;
+    }
     .speech-box {
       background: #252a41;
       border-left: 5px solid #2ec4b6;
-      padding: 20px;
+      padding: 16px 20px;
       border-radius: 12px;
-      font-size: 18px;
+      font-size: 17px;
       line-height: 1.5;
-      min-height: 110px;
+      min-height: 85px;
     }
     .visual-board {
       background: #141724;
       border: 2px dashed #3d4466;
       border-radius: 12px;
-      padding: 22px;
-      text-align: center;
-      font-size: 22px;
-      margin: 16px 0;
+      padding: 18px;
+      margin: 14px 0;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Interactive Base-10 Blocks */
+    .blocks-workspace {
+      display: flex;
+      gap: 28px;
+      align-items: flex-end;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .tens-zone, .ones-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .zone-label {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    .rods-row {
+      display: flex;
+      gap: 10px;
+    }
+    .ten-rod {
+      display: flex;
+      flex-direction: column;
+      border: 2px solid #475569;
+      border-radius: 4px;
+      cursor: pointer;
+      background: #1e293b;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .ten-rod:hover {
+      transform: scale(1.06);
+      border-color: #ffd166;
+    }
+    .ten-rod .unit-cell {
+      width: 18px;
+      height: 11px;
+      border-bottom: 1px solid #334155;
+    }
+    .ten-rod .unit-cell:last-child {
+      border-bottom: none;
+    }
+    .ten-rod.colored .unit-cell {
+      background: #2ec4b6;
+      border-bottom-color: #158075;
+    }
+    .ten-rod.colored {
+      border-color: #2ec4b6;
+      box-shadow: 0 0 10px rgba(46, 196, 182, 0.35);
+    }
+    .ones-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 20px);
+      gap: 6px;
+    }
+    .one-square {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #475569;
+      border-radius: 4px;
+      background: #1e293b;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .one-square:hover {
+      transform: scale(1.15);
+      border-color: #ffd166;
+    }
+    .one-square.colored {
+      background: #ff9f1c;
+      border-color: #ff9f1c;
+      box-shadow: 0 0 8px rgba(255, 159, 28, 0.45);
+    }
+    .live-counter {
+      margin-top: 14px;
+      font-size: 18px;
       font-weight: bold;
       color: #ffd166;
+      background: #1e2235;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    /* Division Grouping Boxes */
+    .div-groups {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+    .div-box {
+      border: 2px solid #2ec4b6;
+      background: #1e293b;
+      border-radius: 10px;
+      padding: 10px;
+      min-width: 95px;
+      min-height: 75px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .div-box:hover {
+      background: #26354d;
+      transform: translateY(-2px);
+    }
+    .div-box-title {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    .div-gems {
+      font-size: 20px;
+      letter-spacing: 2px;
     }
     .controls {
       display: flex;
@@ -123,10 +264,10 @@
       background: #2ec4b6;
       color: #0f172a;
       border: none;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 8px;
       font-weight: bold;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
       transition: 0.2s;
     }
@@ -144,32 +285,32 @@
     }
     #qa-box {
       display: flex;
-      margin-top: 14px;
+      margin-top: 12px;
       gap: 8px;
     }
     input {
       flex: 1;
-      padding: 12px;
+      padding: 11px;
       border-radius: 8px;
       border: 1px solid #3d4466;
       background: #141724;
       color: #ffffff;
-      font-size: 15px;
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
 
 <div id="start-overlay">
-  <h1>👋 Ready for Math Quest, Zoye?</h1>
-  <p>Click below to wake up Coach Max and turn on his voice!</p>
-  <button class="action" style="font-size: 18px; padding: 14px 28px;" onclick="startSession()">🚀 Start Lesson with Voice</button>
+  <h1>👋 Welcome to Math Quest, Zoye!</h1>
+  <p>Click below to wake up Coach Max and start colouring blocks, splitting numbers, and mastering math!</p>
+  <button class="action" style="font-size: 18px; padding: 14px 28px;" onclick="startSession()">🚀 Start Quest with Voice</button>
 </div>
 
 <div id="avatar-container">
-  <div id="badge">IB PYP 5 • Fraction Forge</div>
+  <div id="badge">IB PYP 5 • Number Sense</div>
   <div id="top-controls">
-    <button class="pill-btn" onclick="replayVoice()">🔊 Replay Voice</button>
+    <button class="pill-btn" onclick="replayVoice()">🔊 Replay</button>
     <button class="pill-btn" id="key-btn" onclick="configureKey()">🔑 Set API Key</button>
   </div>
   <canvas id="avatar-canvas"></canvas>
@@ -177,9 +318,10 @@
 
 <div id="ui-panel">
   <div>
-    <h2 id="topic-title" style="margin-top:0; color:#2ec4b6;">Adding Fractions with Unlike Denominators</h2>
-    <div class="speech-box" id="tutor-speech">Click "Start Lesson with Voice" to begin!</div>
-    <div class="visual-board" id="visual-board">🍕 1/2 + 1/4 = ?</div>
+    <div class="nav-bar" id="module-tabs"></div>
+    <h2 id="topic-title" style="margin: 0 0 10px 0; color:#2ec4b6; font-size: 21px;"></h2>
+    <div class="speech-box" id="tutor-speech">Click "Start Quest with Voice" to begin!</div>
+    <div class="visual-board" id="visual-board"></div>
   </div>
 
   <div>
@@ -192,7 +334,6 @@
 </div>
 
 <script>
-  // --- 1. API KEY & STUDENT CONFIG ---
   const STUDENT_NAME = "Zoye";
   let GEMINI_API_KEY = localStorage.getItem("gemini_ib_tutor_key") || "";
 
@@ -213,42 +354,93 @@
       GEMINI_API_KEY = entered.trim();
       localStorage.setItem("gemini_ib_tutor_key", GEMINI_API_KEY);
       updateKeyButton();
-      if (GEMINI_API_KEY) speak(`Awesome, ${STUDENT_NAME}! My AI brain is connected. Ask me any math question below!`);
+      if (GEMINI_API_KEY) speak(`Awesome, ${STUDENT_NAME}! My AI brain is connected. Ask me any question below!`);
     }
   }
   updateKeyButton();
 
-  // --- 2. LESSON DATA (Personalized for Zoye) ---
-  const lesson = {
-    steps: [
-      {
-        text: `Hey ${STUDENT_NAME}! I'm Coach Max. Imagine you have 1/2 of a giant pizza, and your friend gives you 1/4 of a pizza. Can we just add 1 plus 1 and say we have 2/6? No way! Because the slices are different sizes!`,
-        visual: "🍕 [ 1/2 Slice ]  +  🍕 [ 1/4 Slice ]  ➡️  Different sizes!",
-        mood: "explain"
-      },
-      {
-        text: `In IB math, we look for a 'Fair Trade', ${STUDENT_NAME}. We slice that 1/2 pizza down the middle into two 1/4 slices! Now all slices are the exact same size: 2/4 plus 1/4 equals 3/4!`,
-        visual: "1/2 = 2/4   ➡️   2/4 + 1/4 = 3/4 🎉",
-        mood: "happy"
-      }
-    ],
-    altExplanation: `Think of it like money, ${STUDENT_NAME}! Half of 100 rupees is 50, and a quarter is 25. You can't add '1 coin plus 1 coin' until you turn them into equal 25-rupee pieces. Two 25s plus one 25 makes three 25s—which is 3/4!`,
-    challenge: {
-      prompt: `Your turn, ${STUDENT_NAME}! If you combine 1/3 of a chocolate bar and 1/6 of a chocolate bar, how much chocolate do you have in total?`,
-      options: ["2/9", "3/6 (or 1/2)", "2/6"],
+  // --- CURRICULUM MODULES (Aligned to Zoye's School Worksheet + Core Operations) ---
+  const modules = [
+    {
+      id: "blocks",
+      tabName: "1. Build & Colour Blocks",
+      badge: "Number Sense • Tens & Ones",
+      title: "Build, Colour & Split: Tens and Ones",
+      intro: `Hey ${STUDENT_NAME}! Remember your worksheet? Each long rod is worth 10, and each small square is worth 1. Let's colour the blocks to build 34! Click 3 long rods and 4 small squares below, then hit Check Blocks!`,
+      alt: `Think of long rods as ₹10 notes and small squares as ₹1 coins, ${STUDENT_NAME}. To make 34, you need three ₹10 notes (30) and four ₹1 coins (4)!`,
+      challengeType: "blocks",
+      targetTotal: 34,
+      exactTens: null,
+      rodsAvailable: 5,
+      onesAvailable: 14,
+      winMsg: `Boom! You nailed it, ${STUDENT_NAME}! 3 tens and 4 ones make 30 + 4 = 34! Ready for the next challenge?`
+    },
+    {
+      id: "trade",
+      tabName: "2. Trade Tens for Ones",
+      badge: "Number Sense • Regrouping",
+      title: "Make the Same Number Differently (Trading 10s)",
+      intro: `Here is a cool math secret, ${STUDENT_NAME}: we can trade 1 ten-rod for 10 ones-squares, and the total stays the exact same! Try to make 34 below, but use ONLY 2 tens!`,
+      alt: `Imagine breaking one ₹10 note into ten ₹1 coins, ${STUDENT_NAME}. You still have the exact same money! Start with 2 tens (20), then click small squares until you reach 34.`,
+      challengeType: "blocks",
+      targetTotal: 34,
+      exactTens: 2,
+      rodsAvailable: 5,
+      onesAvailable: 20,
+      winMsg: `Superstar thinking, ${STUDENT_NAME}! 2 tens (20) plus 14 ones equals 34! Trading 1 ten for 10 ones is the secret behind subtraction borrowing!`
+    },
+    {
+      id: "addsub",
+      tabName: "3. Add & Subtract Split",
+      badge: "Operations • Split Strategy",
+      title: "Easy Addition & Subtraction by Splitting",
+      intro: `Because you know how to split numbers into tens and ones, ${STUDENT_NAME}, big addition and subtraction become super easy! Look at 45 + 23: add the tens (40 + 20 = 60), add the ones (5 + 3 = 8), and combine them: 68!`,
+      alt: `For subtraction like 56 - 24, do the exact same split, ${STUDENT_NAME}! Subtract the tens first (50 - 20 = 30), then subtract the ones (6 - 4 = 2), giving 32!`,
+      challengeType: "quiz",
+      visualHtml: `<div style="font-size:24px; color:#ffd166;">45 + 23 = (40 + 20) + (5 + 3) = 68 ✨</div><div style="margin-top:12px; font-size:18px; color:#cbd5e1;">Now try subtracting by splitting: <b>67 - 24 = ?</b></div>`,
+      options: ["43 (60-20 and 7-4)", "41", "33"],
+      correctIndex: 0,
+      winMsg: `Spot on, ${STUDENT_NAME}! 60 minus 20 is 40, and 7 minus 4 is 3—so 43! Splitting makes mental math effortless!`
+    },
+    {
+      id: "multiply",
+      tabName: "4. Multiplication Arrays",
+      badge: "Operations • Equal Groups",
+      title: "Multiplication Made Visual (Rows & Columns)",
+      intro: `Multiplication is just fast addition of equal groups, ${STUDENT_NAME}! Imagine 4 rows with 6 gems in each row (4 × 6). Instead of counting one by one, we can split 6 into 5 + 1: (4 × 5 = 20) plus (4 × 1 = 4) equals 24!`,
+      alt: `Think of 4 × 6 like 4 boxes with 6 chocolates inside each box, ${STUDENT_NAME}. Two boxes have 12, so four boxes have double that: 24!`,
+      challengeType: "quiz",
+      visualHtml: `<div style="font-size:20px; letter-spacing:4px; line-height:1.6;">💎 💎 💎 💎 💎 💎<br>💎 💎 💎 💎 💎 💎<br>💎 💎 💎 💎 💎 💎<br>💎 💎 💎 💎 💎 💎</div><div style="margin-top:10px; font-size:18px; color:#2ec4b6;">4 rows × 6 gems = 24 gems! Now what is 3 × 7?</div>`,
+      options: ["18", "21 (3 groups of 7)", "24"],
       correctIndex: 1,
-      winText: `Boom! Nail on the head, ${STUDENT_NAME}! 1/3 is the same as 2/6, plus 1/6 equals 3/6—which simplifies to 1/2!`,
-      retryText: `Careful, ${STUDENT_NAME}! Remember not to add the bottom numbers. Turn 1/3 into sixths first by multiplying top and bottom by 2.`
+      winMsg: `Awesome job, ${STUDENT_NAME}! 3 groups of 7 is 7 + 7 + 7 = 21!`
+    },
+    {
+      id: "division",
+      tabName: "5. Division Fair Sharing",
+      badge: "Operations • Fair Sharing",
+      title: "Division Made Super Easy: Fair Sharing!",
+      intro: `Division sounds scary, ${STUDENT_NAME}, but it just means FAIR SHARING! Suppose we have 12 magic gems and 3 treasure chests (12 ÷ 3). Click the treasure chests below to deal out all 12 gems fairly one by one!`,
+      alt: `Division is just multiplication in reverse, ${STUDENT_NAME}! When you see 12 ÷ 3, ask yourself: "3 times WHAT equals 12?" Since 3 × 4 = 12, each chest gets 4 gems!`,
+      challengeType: "division",
+      totalGems: 12,
+      numBoxes: 3,
+      winMsg: `You mastered division, ${STUDENT_NAME}! 12 gems shared fairly into 3 chests puts 4 gems in each chest—so 12 ÷ 3 = 4!`
     }
-  };
+  ];
 
-  let currentStep = 0;
+  let currentModIndex = 0;
   let avatarMood = "idle";
   let isSpeaking = false;
   let lastSpokenText = "";
   let selectedVoice = null;
 
-  // --- 3. RELIABLE VOICE ENGINE ---
+  // Interactive states
+  let selectedRods = [];
+  let selectedOnes = [];
+  let divCounts = [];
+
+  // --- VOICE ENGINE ---
   function loadVoices() {
     if (!('speechSynthesis' in window)) return;
     const voices = window.speechSynthesis.getVoices();
@@ -287,59 +479,191 @@
 
   function startSession() {
     document.getElementById("start-overlay").style.display = "none";
-    renderStep();
+    selectModule(0);
   }
 
-  // --- 4. LESSON FLOW ---
-  function renderStep() {
-    const step = lesson.steps[currentStep];
-    avatarMood = step.mood;
-    document.getElementById("visual-board").innerText = step.visual;
-    speak(step.text);
+  // --- RENDER TABS & MODULES ---
+  function renderTabs() {
+    const tabsEl = document.getElementById("module-tabs");
+    tabsEl.innerHTML = modules.map((m, idx) =>
+      `<button class="nav-tab ${idx === currentModIndex ? 'active' : ''}" onclick="selectModule(${idx})">${m.tabName}</button>`
+    ).join("");
+  }
 
+  function selectModule(idx) {
+    currentModIndex = idx;
+    const mod = modules[idx];
+    renderTabs();
+
+    document.getElementById("badge").innerText = mod.badge;
+    document.getElementById("topic-title").innerText = mod.title;
+    avatarMood = "explain";
+    speak(mod.intro);
+
+    const board = document.getElementById("visual-board");
     const btns = document.getElementById("action-buttons");
-    btns.innerHTML = `
-      <button class="action" onclick="nextStep()">✅ Got it! Next</button>
-      <button class="action warn" onclick="explainDifferently()">🤔 Explain another way</button>
+
+    if (mod.challengeType === "blocks") {
+      selectedRods = Array(mod.rodsAvailable).fill(false);
+      selectedOnes = Array(mod.onesAvailable).fill(false);
+      renderBlocksBoard(mod);
+      btns.innerHTML = `
+        <button class="action" onclick="checkBlocksAnswer()">✅ Check My Blocks</button>
+        <button class="action warn" onclick="explainAnotherWay()">🤔 Explain another way</button>
+        <button class="action secondary" onclick="selectModule(${idx})">🔄 Clear Colour</button>
+      `;
+    } else if (mod.challengeType === "quiz") {
+      board.innerHTML = mod.visualHtml;
+      btns.innerHTML = mod.options.map((opt, oIdx) =>
+        `<button class="action" onclick="checkQuizAnswer(${oIdx})">${opt}</button>`
+      ).join("") + `<button class="action warn" onclick="explainAnotherWay()">🤔 Explain another way</button>`;
+    } else if (mod.challengeType === "division") {
+      divCounts = Array(mod.numBoxes).fill(0);
+      renderDivisionBoard(mod);
+      btns.innerHTML = `
+        <button class="action" onclick="checkDivisionAnswer()">✅ Check Fair Share</button>
+        <button class="action warn" onclick="explainAnotherWay()">🤔 Explain another way</button>
+        <button class="action secondary" onclick="selectModule(${idx})">🔄 Reset Gems</button>
+      `;
+    }
+  }
+
+  function explainAnotherWay() {
+    avatarMood = "explain";
+    speak(modules[currentModIndex].alt);
+  }
+
+  // --- INTERACTIVE BLOCKS (TENS & ONES COLOURING) ---
+  function renderBlocksBoard(mod) {
+    const tensCount = selectedRods.filter(Boolean).length;
+    const onesCount = selectedOnes.filter(Boolean).length;
+    const total = tensCount * 10 + onesCount;
+
+    let rodsHtml = "";
+    for (let r = 0; r < mod.rodsAvailable; r++) {
+      let cells = "";
+      for (let c = 0; c < 10; c++) cells += `<div class="unit-cell"></div>`;
+      rodsHtml += `<div class="ten-rod ${selectedRods[r] ? 'colored' : ''}" onclick="toggleRod(${r})">${cells}</div>`;
+    }
+
+    let onesHtml = "";
+    for (let o = 0; o < mod.onesAvailable; o++) {
+      onesHtml += `<div class="one-square ${selectedOnes[o] ? 'colored' : ''}" onclick="toggleOne(${o})"></div>`;
+    }
+
+    document.getElementById("visual-board").innerHTML = `
+      <div class="blocks-workspace">
+        <div class="tens-zone">
+          <div class="zone-label">Tens Rods (Worth 10 each)</div>
+          <div class="rods-row">${rodsHtml}</div>
+        </div>
+        <div class="ones-zone">
+          <div class="zone-label">Ones Squares (Worth 1 each)</div>
+          <div class="ones-grid">${onesHtml}</div>
+        </div>
+      </div>
+      <div class="live-counter">
+        Coloured: ${tensCount} tens + ${onesCount} ones &nbsp;➡️&nbsp; ${tensCount * 10} + ${onesCount} = <span style="color:#2ec4b6;">${total}</span>
+      </div>
     `;
   }
 
-  function nextStep() {
-    if (currentStep < lesson.steps.length - 1) {
-      currentStep++;
-      renderStep();
-    } else {
-      startChallenge();
+  function toggleRod(idx) {
+    selectedRods[idx] = !selectedRods[idx];
+    renderBlocksBoard(modules[currentModIndex]);
+  }
+
+  function toggleOne(idx) {
+    selectedOnes[idx] = !selectedOnes[idx];
+    renderBlocksBoard(modules[currentModIndex]);
+  }
+
+  function checkBlocksAnswer() {
+    const mod = modules[currentModIndex];
+    const tensCount = selectedRods.filter(Boolean).length;
+    const onesCount = selectedOnes.filter(Boolean).length;
+    const total = tensCount * 10 + onesCount;
+
+    if (mod.exactTens !== null && tensCount !== mod.exactTens) {
+      avatarMood = "explain";
+      speak(`Good try, ${STUDENT_NAME}! You made ${total}, but remember the rule: use ONLY ${mod.exactTens} tens rods and make up the rest with small ones squares!`);
+      return;
     }
-  }
 
-  function explainDifferently() {
-    avatarMood = "explain";
-    speak(lesson.altExplanation);
-  }
-
-  function startChallenge() {
-    avatarMood = "idle";
-    document.getElementById("visual-board").innerText = "🍫 1/3 + 1/6 = ?";
-    speak(lesson.challenge.prompt);
-    const btns = document.getElementById("action-buttons");
-    btns.innerHTML = lesson.challenge.options.map((opt, idx) =>
-      `<button class="action" onclick="checkAnswer(${idx})">${opt}</button>`
-    ).join("") + `<button class="action secondary" onclick="currentStep=0; renderStep();">🔄 Replay Lesson</button>`;
-  }
-
-  function checkAnswer(idx) {
-    if (idx === lesson.challenge.correctIndex) {
+    if (total === mod.targetTotal) {
       avatarMood = "celebrate";
-      document.getElementById("visual-board").innerText = "🏆 1/3 + 1/6 = 2/6 + 1/6 = 3/6 (1/2)!";
-      speak(lesson.challenge.winText);
+      speak(mod.winMsg);
+    } else if (total < mod.targetTotal) {
+      avatarMood = "explain";
+      speak(`You coloured ${total} so far, ${STUDENT_NAME}. You need ${mod.targetTotal - total} more to reach ${mod.targetTotal}!`);
     } else {
       avatarMood = "explain";
-      speak(lesson.challenge.retryText);
+      speak(`Oops! You coloured ${total}, which is ${total - mod.targetTotal} too many! Click a coloured block to uncolour it.`);
     }
   }
 
-  // --- 5. LIVE GEMINI AI Q&A (Addresses Zoye by name) ---
+  // --- INTERACTIVE DIVISION (GEM SHARING) ---
+  function renderDivisionBoard(mod) {
+    const used = divCounts.reduce((a, b) => a + b, 0);
+    const remaining = mod.totalGems - used;
+
+    let boxesHtml = divCounts.map((count, i) => `
+      <div class="div-box" onclick="addGemToBox(${i})">
+        <div class="div-box-title">Chest ${i + 1} (${count})</div>
+        <div class="div-gems">${"💎".repeat(count) || "<span style='font-size:12px;color:#64748b;'>Click to add</span>"}</div>
+      </div>
+    `).join("");
+
+    document.getElementById("visual-board").innerHTML = `
+      <div style="margin-bottom:12px; font-size:17px; color:#ffd166;">
+        Gems left to share: <b>${remaining}</b> &nbsp;|&nbsp; Click each chest to deal 1 gem fairly!
+      </div>
+      <div class="div-groups">${boxesHtml}</div>
+    `;
+  }
+
+  function addGemToBox(boxIdx) {
+    const mod = modules[currentModIndex];
+    const used = divCounts.reduce((a, b) => a + b, 0);
+    if (used < mod.totalGems) {
+      divCounts[boxIdx]++;
+      renderDivisionBoard(mod);
+    } else {
+      speak(`All ${mod.totalGems} gems have been placed, ${STUDENT_NAME}! Click "Check Fair Share" or "Reset Gems".`);
+    }
+  }
+
+  function checkDivisionAnswer() {
+    const mod = modules[currentModIndex];
+    const used = divCounts.reduce((a, b) => a + b, 0);
+    if (used < mod.totalGems) {
+      avatarMood = "explain";
+      speak(`You still have ${mod.totalGems - used} gems left to share, ${STUDENT_NAME}! Keep clicking the chests until all gems are dealt out.`);
+      return;
+    }
+    const allEqual = divCounts.every(c => c === mod.totalGems / mod.numBoxes);
+    if (allEqual) {
+      avatarMood = "celebrate";
+      speak(mod.winMsg);
+    } else {
+      avatarMood = "explain";
+      speak(`Uh oh, ${STUDENT_NAME}! One chest got more gems than another—that's not a fair share! Hit Reset Gems and deal one gem to each chest in turns.`);
+    }
+  }
+
+  // --- QUIZ CHECK ---
+  function checkQuizAnswer(idx) {
+    const mod = modules[currentModIndex];
+    if (idx === mod.correctIndex) {
+      avatarMood = "celebrate";
+      speak(mod.winMsg);
+    } else {
+      avatarMood = "explain";
+      speak(`Not quite, ${STUDENT_NAME}! Try splitting the numbers into tens and ones first, or click "Explain another way" for a hint.`);
+    }
+  }
+
+  // --- LIVE GEMINI AI Q&A ---
   async function handleQuestion() {
     const inputEl = document.getElementById("kid-question");
     const question = inputEl.value.trim();
@@ -354,17 +678,15 @@
     avatarMood = "explain";
     speak(`Good question, ${STUDENT_NAME}! Let me think about that...`);
 
-    const currentTopic = document.getElementById("topic-title").innerText;
-    const currentContext = lesson.steps[currentStep].text;
-
-    const systemPrompt = `You are Coach Max, a fun, encouraging Roblox-style math tutor for a 10-year-old Grade 5 IB PYP student named ${STUDENT_NAME}.
-    Current Topic: ${currentTopic}.
-    Current Lesson Context: ${currentContext}.
+    const mod = modules[currentModIndex];
+    const systemPrompt = `You are Coach Max, a fun, encouraging Roblox-style math tutor for a Grade 5 IB PYP student named ${STUDENT_NAME}.
+    Current Topic: ${mod.title}.
+    Current Lesson Context: ${mod.intro}.
     Rules:
-    1. Start your response by praising her curiosity and using her name (e.g., "Good question, ${STUDENT_NAME}!" or "Great thinking, ${STUDENT_NAME}!").
+    1. Start your reply by praising her curiosity and using her name (e.g., "Good question, ${STUDENT_NAME}!" or "Great thinking, ${STUDENT_NAME}!").
     2. Keep answers short (2 to 3 sentences max) so they sound natural when read aloud.
-    3. Use everyday analogies (pizza, gaming, coins, sports).
-    4. Follow IB inquiry philosophy: help her understand 'why' rather than just handing over answers.`;
+    3. Use simple concrete analogies (base-10 blocks, ₹10 notes & ₹1 coins, sharing gems, pizza slices).
+    4. Follow IB inquiry philosophy: guide her to understand 'why' rather than just handing over answers.`;
 
     try {
       const response = await fetch(
@@ -394,7 +716,7 @@
     }
   }
 
-  // --- 6. ROBLOX-STYLE ANIMATED CHARACTER ---
+  // --- ROBLOX-STYLE ANIMATED CHARACTER ---
   const canvas = document.getElementById("avatar-canvas");
   const ctx = canvas.getContext("2d");
 
