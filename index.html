@@ -39,7 +39,7 @@
       line-height: 1.5;
     }
     #avatar-container {
-      width: 38%;
+      width: 36%;
       height: 100%;
       position: relative;
       background: radial-gradient(circle at center, #2b3252, #141724);
@@ -87,8 +87,8 @@
       color: #2ec4b6;
     }
     #ui-panel {
-      width: 62%;
-      padding: 24px 32px;
+      width: 64%;
+      padding: 20px 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -97,17 +97,17 @@
     }
     .nav-bar {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .nav-tab {
       background: #252a41;
       color: #cbd5e1;
       border: 1px solid #3d4466;
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: bold;
       cursor: pointer;
       transition: 0.2s;
@@ -120,24 +120,85 @@
     .speech-box {
       background: #252a41;
       border-left: 5px solid #2ec4b6;
-      padding: 16px 20px;
+      padding: 14px 18px;
       border-radius: 12px;
-      font-size: 17px;
+      font-size: 16.5px;
       line-height: 1.5;
-      min-height: 85px;
+      min-height: 75px;
     }
     .visual-board {
       background: #141724;
       border: 2px dashed #3d4466;
       border-radius: 12px;
       padding: 18px;
-      margin: 14px 0;
-      min-height: 190px;
+      margin: 12px 0;
+      min-height: 210px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
+    /* Colored T and O Hats */
+    .place-hats-row {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      align-items: center;
+    }
+    .digit-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .hat-badge {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 2px solid transparent;
+    }
+    .hat-t {
+      background: rgba(46, 196, 182, 0.2);
+      color: #2ec4b6;
+      border-color: #2ec4b6;
+    }
+    .hat-o {
+      background: rgba(255, 159, 28, 0.2);
+      color: #ff9f1c;
+      border-color: #ff9f1c;
+    }
+    .hat-unknown {
+      background: #1e293b;
+      color: #94a3b8;
+      border-color: #475569;
+    }
+    .big-digit-box {
+      width: 74px;
+      height: 84px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      font-weight: 900;
+      background: #1e293b;
+      border: 3px solid #334155;
+    }
+    .digit-t-color {
+      color: #2ec4b6;
+      border-color: #2ec4b6;
+      box-shadow: 0 0 14px rgba(46, 196, 182, 0.25);
+    }
+    .digit-o-color {
+      color: #ff9f1c;
+      border-color: #ff9f1c;
+      box-shadow: 0 0 14px rgba(255, 159, 28, 0.25);
+    }
+    /* Interactive Base-10 Blocks */
     .blocks-workspace {
       display: flex;
       gap: 28px;
@@ -153,7 +214,6 @@
     }
     .zone-label {
       font-size: 13px;
-      color: #94a3b8;
       margin-bottom: 10px;
       font-weight: bold;
     }
@@ -172,7 +232,7 @@
     }
     .ten-rod:hover {
       transform: scale(1.06);
-      border-color: #ffd166;
+      border-color: #2ec4b6;
     }
     .ten-rod .unit-cell {
       width: 18px;
@@ -206,7 +266,7 @@
     }
     .one-square:hover {
       transform: scale(1.15);
-      border-color: #ffd166;
+      border-color: #ff9f1c;
     }
     .one-square.colored {
       background: #ff9f1c;
@@ -215,13 +275,46 @@
     }
     .live-counter {
       margin-top: 14px;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: bold;
       color: #ffd166;
       background: #1e2235;
       padding: 8px 16px;
       border-radius: 8px;
     }
+    /* Split Two Ways Cards */
+    .two-ways-grid {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+    .way-card {
+      background: #1e293b;
+      border: 2px solid #334155;
+      border-radius: 12px;
+      padding: 14px 18px;
+      min-width: 230px;
+      text-align: center;
+    }
+    .way-card h4 {
+      margin: 0 0 10px 0;
+      color: #ffd166;
+      font-size: 15px;
+    }
+    .inline-input {
+      width: 54px;
+      padding: 6px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 6px;
+      border: 2px solid #475569;
+      background: #0f172a;
+      color: #ffffff;
+    }
+    /* Division Grouping Boxes */
     .div-groups {
       display: flex;
       gap: 14px;
@@ -255,14 +348,14 @@
     }
     .controls {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     button.action {
       background: #2ec4b6;
       color: #0f172a;
       border: none;
-      padding: 11px 16px;
+      padding: 10px 15px;
       border-radius: 8px;
       font-weight: bold;
       font-size: 14px;
@@ -283,12 +376,12 @@
     }
     #qa-box {
       display: flex;
-      margin-top: 12px;
+      margin-top: 10px;
       gap: 8px;
     }
-    input {
+    #kid-question {
       flex: 1;
-      padding: 11px;
+      padding: 10px;
       border-radius: 8px;
       border: 1px solid #3d4466;
       background: #141724;
@@ -301,12 +394,12 @@
 
 <div id="start-overlay">
   <h1>👋 Welcome to Math Quest, Zoye!</h1>
-  <p>Click below to wake up Coach Max and start colouring blocks, splitting numbers, and mastering math!</p>
+  <p>Click below to wake up Coach Max and start with our colour-coded Tens & Ones hats!</p>
   <button class="action" style="font-size: 18px; padding: 14px 28px;" onclick="startSession()">🚀 Start Quest with Voice</button>
 </div>
 
 <div id="avatar-container">
-  <div id="badge">IB PYP 5 • Number Sense</div>
+  <div id="badge">Step 1 • T & O Hats</div>
   <div id="top-controls">
     <button class="pill-btn" onclick="replayVoice()">🔊 Replay</button>
     <button class="pill-btn" id="key-btn" onclick="configureKey()">🔑 Set API Key</button>
@@ -317,7 +410,7 @@
 <div id="ui-panel">
   <div>
     <div class="nav-bar" id="module-tabs"></div>
-    <h2 id="topic-title" style="margin: 0 0 10px 0; color:#2ec4b6; font-size: 21px;"></h2>
+    <h2 id="topic-title" style="margin: 0 0 8px 0; color:#2ec4b6; font-size: 20px;"></h2>
     <div class="speech-box" id="tutor-speech">Click "Start Quest with Voice" to begin!</div>
     <div class="visual-board" id="visual-board"></div>
   </div>
@@ -357,73 +450,102 @@
   }
   updateKeyButton();
 
-  // --- CURRICULUM MODULES (Aligned to Zoye's School Worksheet + Core Operations) ---
+  // --- STEP-BY-STEP PROGRESSION DESIGNED FOR ZOYE ---
   const modules = [
     {
-      id: "blocks",
-      tabName: "1. Build & Colour Blocks",
-      badge: "Number Sense • Tens & Ones",
-      title: "Build, Colour & Split: Tens and Ones",
-      intro: `Hey ${STUDENT_NAME}! Remember your worksheet? Each long rod is worth 10, and each small square is worth 1. Let's colour the blocks to build 34! Click 3 long rods and 4 small squares below, then hit Check Blocks!`,
-      alt: `Think of long rods as ₹10 notes and small squares as ₹1 coins, ${STUDENT_NAME}. To make 34, you need three ₹10 notes (30) and four ₹1 coins (4)!`,
-      challengeType: "blocks",
-      targetTotal: 34,
-      exactTens: null,
-      rodsAvailable: 5,
-      onesAvailable: 14,
-      winMsg: `Boom! You nailed it, ${STUDENT_NAME}! 3 tens and 4 ones make 30 + 4 = 34! Ready for the next challenge?`
+      id: "hats",
+      tabName: "1. Read T & O Hats",
+      badge: "Step 1 • Place Value Hats",
+      title: "Step 1: Put 'T' (Tens) and 'O' (Ones) Hats on Numbers!",
+      intro: `Let's start super easy, ${STUDENT_NAME}! Look at the number 24. Always start from the RIGHT side: the last digit (4) wears an orange 'O' hat for Ones, and the digit next to it (2) wears a teal 'T' hat for Tens! That tells us 24 has 2 Tens and 4 Ones! Now try putting the right hats on 37 below!`,
+      alt: `Remember the rule, ${STUDENT_NAME}: Right side is ALWAYS Ones ('O' in orange), and the number to its left is Tens ('T' in teal)! Click the grey hats above 3 and 7 to switch them.`,
+      type: "hats",
+      numberStr: "37",
+      winMsg: `Spot on, ${STUDENT_NAME}! 'T' goes on 3 (3 Tens = 30) and 'O' goes on 7 (7 Ones = 7)! Now you are ready for Step 2: Colouring the Blocks!`
     },
     {
-      id: "trade",
-      tabName: "2. Trade Tens for Ones",
-      badge: "Number Sense • Regrouping",
-      title: "Make the Same Number Differently (Trading 10s)",
-      intro: `Here is a cool math secret, ${STUDENT_NAME}: we can trade 1 ten-rod for 10 ones-squares, and the total stays the exact same! Try to make 34 below, but use ONLY 2 tens!`,
-      alt: `Imagine breaking one ₹10 note into ten ₹1 coins, ${STUDENT_NAME}. You still have the exact same money! Start with 2 tens (20), then click small squares until you reach 34.`,
-      challengeType: "blocks",
-      targetTotal: 34,
+      id: "blocks",
+      tabName: "2. Colour Blocks (24)",
+      badge: "Step 2 • Colour T & O",
+      title: "Step 2: Colour the Blocks Using Your T & O Hats!",
+      intro: `Now use your T and O hats to colour 24, ${STUDENT_NAME}! Look at the hats above 24: 'T' is 2 (so click 2 teal Tens rods), and 'O' is 4 (so click 4 orange Ones squares)!`,
+      alt: `Look at the colour match, ${STUDENT_NAME}: Teal 'T' = 2 means colour 2 long teal rods. Orange 'O' = 4 means colour 4 small orange squares!`,
+      type: "blocks",
+      displayNum: "24",
+      targetTotal: 24,
       exactTens: 2,
       rodsAvailable: 5,
-      onesAvailable: 20,
-      winMsg: `Superstar thinking, ${STUDENT_NAME}! 2 tens (20) plus 14 ones equals 34! Trading 1 ten for 10 ones is the secret behind subtraction borrowing!`
+      onesAvailable: 14,
+      winMsg: `Boom! Look how easy that was, ${STUDENT_NAME}! 2 teal Tens (20) + 4 orange Ones (4) = 24! Let's learn how to split 24 in two ways next!`
     },
     {
-      id: "addsub",
-      tabName: "3. Add & Subtract Split",
-      badge: "Operations • Split Strategy",
-      title: "Easy Addition & Subtraction by Splitting",
-      intro: `Because you know how to split numbers into tens and ones, ${STUDENT_NAME}, big addition and subtraction become super easy! Look at 45 + 23: add the tens (40 + 20 = 60), add the ones (5 + 3 = 8), and combine them: 68!`,
-      alt: `For subtraction like 56 - 24, do the exact same split, ${STUDENT_NAME}! Subtract the tens first (50 - 20 = 30), then subtract the ones (6 - 4 = 2), giving 32!`,
-      challengeType: "quiz",
-      visualHtml: `<div style="font-size:24px; color:#ffd166;">45 + 23 = (40 + 20) + (5 + 3) = 68 ✨</div><div style="margin-top:12px; font-size:18px; color:#cbd5e1;">Now try subtracting by splitting: <b>67 - 24 = ?</b></div>`,
-      options: ["43 (60-20 and 7-4)", "41", "33"],
+      id: "twoways",
+      tabName: "3. Split 24 Two Ways",
+      badge: "Step 3 • Split 2 Ways",
+      title: "Step 3: Write 24 in Two Parts in Two Different Ways!",
+      intro: `Because you know 24 has 2 Tens and 4 Ones, ${STUDENT_NAME}, Way 1 to split 24 is easy: 20 + 4! For Way 2, trade 1 teal Ten-rod for 10 orange Ones: now you have 1 Ten (10) and 14 Ones (14)—so 10 + 14! Fill in the boxes below!`,
+      alt: `Way 1 uses both Tens: 20 + 4 = 24. Way 2 breaks one Ten into 10 Ones, leaving 10 + 14 = 24! Both ways equal 24, ${STUDENT_NAME}!`,
+      type: "twoways",
+      target: 24,
+      winMsg: `You cracked it, ${STUDENT_NAME}! 24 = 20 + 4 AND 24 = 10 + 14! You just mastered how numbers split into two parts!`
+    },
+    {
+      id: "addsplit",
+      tabName: "4. Split Addition",
+      badge: "Step 4 • Easy Addition",
+      title: "Step 4: Easy Addition Using T & O Splitting!",
+      intro: `Now let's use splitting to add 23 + 14, ${STUDENT_NAME}! Look at the coloured T and O hats: first add the teal Tens (20 + 10 = 30), then add the orange Ones (3 + 4 = 7). What is 30 + 7?`,
+      alt: `Add same colours together, ${STUDENT_NAME}! Teal Tens: 20 + 10 = 30. Orange Ones: 3 + 4 = 7. Put them together: 37!`,
+      type: "quiz",
+      visualHtml: `
+        <div style="display:flex; gap:18px; align-items:center; justify-content:center; font-size:28px; font-weight:bold;">
+          <div><span style="color:#2ec4b6; font-size:15px;">T</span> <span style="color:#ff9f1c; font-size:15px;">O</span><br><span style="color:#2ec4b6;">2</span><span style="color:#ff9f1c;">3</span></div>
+          <div>+</div>
+          <div><span style="color:#2ec4b6; font-size:15px;">T</span> <span style="color:#ff9f1c; font-size:15px;">O</span><br><span style="color:#2ec4b6;">1</span><span style="color:#ff9f1c;">4</span></div>
+        </div>
+        <div style="margin-top:14px; font-size:18px;">
+          <span style="color:#2ec4b6;">Teal Tens: 20 + 10 = 30</span> &nbsp;|&nbsp; <span style="color:#ff9f1c;">Orange Ones: 3 + 4 = 7</span>
+        </div>
+        <div style="margin-top:10px; font-size:20px; color:#ffd166;">What is 30 + 7?</div>
+      `,
+      options: ["37", "31", "27"],
       correctIndex: 0,
-      winMsg: `Spot on, ${STUDENT_NAME}! 60 minus 20 is 40, and 7 minus 4 is 3—so 43! Splitting makes mental math effortless!`
+      winMsg: `Awesome job, ${STUDENT_NAME}! Adding teal Tens (30) and orange Ones (7) gives 37! Ready for Subtraction next?`
     },
     {
-      id: "multiply",
-      tabName: "4. Multiplication Arrays",
-      badge: "Operations • Equal Groups",
-      title: "Multiplication Made Visual (Rows & Columns)",
-      intro: `Multiplication is just fast addition of equal groups, ${STUDENT_NAME}! Imagine 4 rows with 6 gems in each row (4 × 6). Instead of counting one by one, we can split 6 into 5 + 1: (4 × 5 = 20) plus (4 × 1 = 4) equals 24!`,
-      alt: `Think of 4 × 6 like 4 boxes with 6 chocolates inside each box, ${STUDENT_NAME}. Two boxes have 12, so four boxes have double that: 24!`,
-      challengeType: "quiz",
-      visualHtml: `<div style="font-size:20px; letter-spacing:4px; line-height:1.6;">💎 💎 💎 💎 💎 💎<br>💎 💎 💎 💎 💎 💎<br>💎 💎 💎 💎 💎 💎<br>💎 💎 💎 💎 💎 💎</div><div style="margin-top:10px; font-size:18px; color:#2ec4b6;">4 rows × 6 gems = 24 gems! Now what is 3 × 7?</div>`,
-      options: ["18", "21 (3 groups of 7)", "24"],
+      id: "subsplit",
+      tabName: "5. Split Subtraction",
+      badge: "Step 5 • Easy Subtraction",
+      title: "Step 5: Easy Subtraction Using T & O Splitting!",
+      intro: `Subtraction works the exact same way with our coloured hats, ${STUDENT_NAME}! Look at 46 - 21: subtract the teal Tens first (40 - 20 = 20), then subtract the orange Ones (6 - 1 = 5). What is 20 + 5?`,
+      alt: `Subtract matching colours, ${STUDENT_NAME}! Teal Tens: 40 take away 20 leaves 20. Orange Ones: 6 take away 1 leaves 5. Put them together: 25!`,
+      type: "quiz",
+      visualHtml: `
+        <div style="display:flex; gap:18px; align-items:center; justify-content:center; font-size:28px; font-weight:bold;">
+          <div><span style="color:#2ec4b6; font-size:15px;">T</span> <span style="color:#ff9f1c; font-size:15px;">O</span><br><span style="color:#2ec4b6;">4</span><span style="color:#ff9f1c;">6</span></div>
+          <div>−</div>
+          <div><span style="color:#2ec4b6; font-size:15px;">T</span> <span style="color:#ff9f1c; font-size:15px;">O</span><br><span style="color:#2ec4b6;">2</span><span style="color:#ff9f1c;">1</span></div>
+        </div>
+        <div style="margin-top:14px; font-size:18px;">
+          <span style="color:#2ec4b6;">Teal Tens: 40 − 20 = 20</span> &nbsp;|&nbsp; <span style="color:#ff9f1c;">Orange Ones: 6 − 1 = 5</span>
+        </div>
+        <div style="margin-top:10px; font-size:20px; color:#ffd166;">What is 20 + 5?</div>
+      `,
+      options: ["67", "25", "15"],
       correctIndex: 1,
-      winMsg: `Awesome job, ${STUDENT_NAME}! 3 groups of 7 is 7 + 7 + 7 = 21!`
+      winMsg: `Brilliant, ${STUDENT_NAME}! 46 minus 21 is 25! You built your foundation from T & O hats all the way to addition and subtraction!`
     },
     {
-      id: "division",
-      tabName: "5. Division Fair Sharing",
-      badge: "Operations • Fair Sharing",
-      title: "Division Made Super Easy: Fair Sharing!",
-      intro: `Division sounds scary, ${STUDENT_NAME}, but it just means FAIR SHARING! Suppose we have 12 magic gems and 3 treasure chests (12 ÷ 3). Click the treasure chests below to deal out all 12 gems fairly one by one!`,
-      alt: `Division is just multiplication in reverse, ${STUDENT_NAME}! When you see 12 ÷ 3, ask yourself: "3 times WHAT equals 12?" Since 3 × 4 = 12, each chest gets 4 gems!`,
-      challengeType: "division",
+      id: "multdiv",
+      tabName: "6. Multiply & Divide",
+      badge: "Step 6 • Groups & Sharing",
+      title: "Step 6: Multiplication (Groups) & Division (Fair Sharing)",
+      intro: `Once you know adding and subtracting, ${STUDENT_NAME}, Multiplication is just making equal groups, and Division is sharing equally! Share all 12 gems fairly into the 3 chests below so each chest gets the exact same amount!`,
+      alt: `Click Chest 1, then Chest 2, then Chest 3 one by one until all 12 gems are shared fairly, ${STUDENT_NAME}!`,
+      type: "division",
       totalGems: 12,
       numBoxes: 3,
-      winMsg: `You mastered division, ${STUDENT_NAME}! 12 gems shared fairly into 3 chests puts 4 gems in each chest—so 12 ÷ 3 = 4!`
+      winMsg: `Superstar, ${STUDENT_NAME}! 12 gems shared fairly into 3 chests puts 4 gems in each chest (12 ÷ 3 = 4, and 3 × 4 = 12)!`
     }
   ];
 
@@ -433,6 +555,9 @@
   let lastSpokenText = "";
   let selectedVoice = null;
 
+  // States
+  let hatLeft = "?";
+  let hatRight = "?";
   let selectedRods = [];
   let selectedOnes = [];
   let divCounts = [];
@@ -461,7 +586,7 @@
       loadVoices();
       const utterance = new SpeechSynthesisUtterance(text);
       if (selectedVoice) utterance.voice = selectedVoice;
-      utterance.rate = 1.0;
+      utterance.rate = 0.98;
       utterance.pitch = 1.08;
       utterance.onstart = () => { isSpeaking = true; };
       utterance.onend = () => { isSpeaking = false; };
@@ -500,7 +625,15 @@
     const board = document.getElementById("visual-board");
     const btns = document.getElementById("action-buttons");
 
-    if (mod.challengeType === "blocks") {
+    if (mod.type === "hats") {
+      hatLeft = "?";
+      hatRight = "?";
+      renderHatsBoard(mod);
+      btns.innerHTML = `
+        <button class="action" onclick="checkHatsAnswer()">✅ Check My Hats</button>
+        <button class="action warn" onclick="explainAnotherWay()">🤔 Explain another way</button>
+      `;
+    } else if (mod.type === "blocks") {
       selectedRods = Array(mod.rodsAvailable).fill(false);
       selectedOnes = Array(mod.onesAvailable).fill(false);
       renderBlocksBoard(mod);
@@ -509,12 +642,18 @@
         <button class="action warn" onclick="explainAnotherWay()">🤔 Explain another way</button>
         <button class="action secondary" onclick="selectModule(${idx})">🔄 Clear Colour</button>
       `;
-    } else if (mod.challengeType === "quiz") {
+    } else if (mod.type === "twoways") {
+      renderTwoWaysBoard();
+      btns.innerHTML = `
+        <button class="action" onclick="checkTwoWaysAnswer()">✅ Check Both Ways</button>
+        <button class="action warn" onclick="explainAnotherWay()">🤔 Explain another way</button>
+      `;
+    } else if (mod.type === "quiz") {
       board.innerHTML = mod.visualHtml;
       btns.innerHTML = mod.options.map((opt, oIdx) =>
         `<button class="action" onclick="checkQuizAnswer(${oIdx})">${opt}</button>`
       ).join("") + `<button class="action warn" onclick="explainAnotherWay()">🤔 Explain another way</button>`;
-    } else if (mod.challengeType === "division") {
+    } else if (mod.type === "division") {
       divCounts = Array(mod.numBoxes).fill(0);
       renderDivisionBoard(mod);
       btns.innerHTML = `
@@ -530,7 +669,54 @@
     speak(modules[currentModIndex].alt);
   }
 
-  // --- INTERACTIVE BLOCKS ---
+  // --- STEP 1: INTERACTIVE T & O HATS ---
+  function cycleHat(side) {
+    const order = ["?", "T", "O"];
+    if (side === "left") {
+      hatLeft = order[(order.indexOf(hatLeft) + 1) % 3];
+    } else {
+      hatRight = order[(order.indexOf(hatRight) + 1) % 3];
+    }
+    renderHatsBoard(modules[currentModIndex]);
+  }
+
+  function renderHatsBoard(mod) {
+    const leftClass = hatLeft === "T" ? "hat-t" : (hatLeft === "O" ? "hat-o" : "hat-unknown");
+    const rightClass = hatRight === "T" ? "hat-t" : (hatRight === "O" ? "hat-o" : "hat-unknown");
+    const leftDigitClass = hatLeft === "T" ? "digit-t-color" : (hatLeft === "O" ? "digit-o-color" : "");
+    const rightDigitClass = hatRight === "T" ? "digit-t-color" : (hatRight === "O" ? "digit-o-color" : "");
+
+    document.getElementById("visual-board").innerHTML = `
+      <div style="font-size:14px; color:#94a3b8; margin-bottom:14px;">
+        👆 Click the grey boxes above <b>3</b> and <b>7</b> to put on their <span style="color:#2ec4b6; font-weight:bold;">T (Tens)</span> and <span style="color:#ff9f1c; font-weight:bold;">O (Ones)</span> hats!
+      </div>
+      <div class="place-hats-row">
+        <div class="digit-column">
+          <div class="hat-badge ${leftClass}" onclick="cycleHat('left')">${hatLeft === 'T' ? 'T (Tens)' : hatLeft === 'O' ? 'O (Ones)' : 'Click Hat ?'}</div>
+          <div class="big-digit-box ${leftDigitClass}">3</div>
+        </div>
+        <div class="digit-column">
+          <div class="hat-badge ${rightClass}" onclick="cycleHat('right')">${hatRight === 'T' ? 'T (Tens)' : hatRight === 'O' ? 'O (Ones)' : 'Click Hat ?'}</div>
+          <div class="big-digit-box ${rightDigitClass}">7</div>
+        </div>
+      </div>
+      <div class="live-counter" style="font-size:15px;">
+        Example: <span style="color:#2ec4b6; font-weight:bold;">T = 2</span> (20) &nbsp;|&nbsp; <span style="color:#ff9f1c; font-weight:bold;">O = 4</span> (4) &nbsp;➡️&nbsp; <b>24</b>
+      </div>
+    `;
+  }
+
+  function checkHatsAnswer() {
+    if (hatLeft === "T" && hatRight === "O") {
+      avatarMood = "celebrate";
+      speak(modules[currentModIndex].winMsg);
+    } else {
+      avatarMood = "explain";
+      speak(`Remember our rule, ${STUDENT_NAME}: start from the RIGHT! The 7 on the right gets the orange 'O' hat for Ones, and the 3 on the left gets the teal 'T' hat for Tens!`);
+    }
+  }
+
+  // --- STEP 2: INTERACTIVE BLOCKS WITH T & O HATS ---
   function renderBlocksBoard(mod) {
     const tensCount = selectedRods.filter(Boolean).length;
     const onesCount = selectedOnes.filter(Boolean).length;
@@ -549,18 +735,24 @@
     }
 
     document.getElementById("visual-board").innerHTML = `
+      <div style="display:flex; gap:14px; align-items:center; margin-bottom:12px; background:#1e2235; padding:6px 16px; border-radius:10px;">
+        <span style="color:#94a3b8; font-size:14px;">Target Number:</span>
+        <span style="font-size:24px; font-weight:900;">
+          <span style="color:#2ec4b6;">2<sup style="font-size:12px;">T</sup></span><span style="color:#ff9f1c;">4<sup style="font-size:12px;">O</sup></span>
+        </span>
+      </div>
       <div class="blocks-workspace">
         <div class="tens-zone">
-          <div class="zone-label">Tens Rods (Worth 10 each)</div>
+          <div class="zone-label" style="color:#2ec4b6;">T = Tens Rods (10 each)</div>
           <div class="rods-row">${rodsHtml}</div>
         </div>
         <div class="ones-zone">
-          <div class="zone-label">Ones Squares (Worth 1 each)</div>
+          <div class="zone-label" style="color:#ff9f1c;">O = Ones Squares (1 each)</div>
           <div class="ones-grid">${onesHtml}</div>
         </div>
       </div>
       <div class="live-counter">
-        Coloured: ${tensCount} tens + ${onesCount} ones &nbsp;➡️&nbsp; ${tensCount * 10} + ${onesCount} = <span style="color:#2ec4b6;">${total}</span>
+        <span style="color:#2ec4b6;">${tensCount} Tens (${tensCount * 10})</span> + <span style="color:#ff9f1c;">${onesCount} Ones (${onesCount})</span> = <b>${total}</b>
       </div>
     `;
   }
@@ -581,25 +773,69 @@
     const onesCount = selectedOnes.filter(Boolean).length;
     const total = tensCount * 10 + onesCount;
 
-    if (mod.exactTens !== null && tensCount !== mod.exactTens) {
-      avatarMood = "explain";
-      speak(`Good try, ${STUDENT_NAME}! You made ${total}, but remember the rule: use ONLY ${mod.exactTens} tens rods and make up the rest with small ones squares!`);
-      return;
-    }
-
-    if (total === mod.targetTotal) {
+    if (total === mod.targetTotal && tensCount === mod.exactTens) {
       avatarMood = "celebrate";
       speak(mod.winMsg);
-    } else if (total < mod.targetTotal) {
-      avatarMood = "explain";
-      speak(`You coloured ${total} so far, ${STUDENT_NAME}. You need ${mod.targetTotal - total} more to reach ${mod.targetTotal}!`);
     } else {
       avatarMood = "explain";
-      speak(`Oops! You coloured ${total}, which is ${total - mod.targetTotal} too many! Click a coloured block to uncolour it.`);
+      speak(`Look at the coloured hats on 24, ${STUDENT_NAME}: teal 'T' is 2 (click 2 teal rods) and orange 'O' is 4 (click 4 orange squares)!`);
     }
   }
 
-  // --- INTERACTIVE DIVISION ---
+  // --- STEP 3: SPLIT 24 IN TWO WAYS ---
+  function renderTwoWaysBoard() {
+    document.getElementById("visual-board").innerHTML = `
+      <div style="margin-bottom:12px; font-size:18px; font-weight:bold;">
+        Split <span style="color:#2ec4b6;">2<sup style="font-size:12px;">T</sup></span><span style="color:#ff9f1c;">4<sup style="font-size:12px;">O</sup></span> into two parts in two different ways:
+      </div>
+      <div class="two-ways-grid">
+        <div class="way-card">
+          <h4>Way 1 (2 Tens + 4 Ones)</h4>
+          <div style="font-size:20px; font-weight:bold;">
+            24 = <input id="w1a" class="inline-input" type="number" placeholder="20" /> + <input id="w1b" class="inline-input" type="number" placeholder="4" />
+          </div>
+        </div>
+        <div class="way-card">
+          <h4>Way 2 (Trade 1 Ten ➡️ 10 Ones!)</h4>
+          <div style="font-size:20px; font-weight:bold;">
+            24 = <input id="w2a" class="inline-input" type="number" placeholder="10" /> + <input id="w2b" class="inline-input" type="number" placeholder="14" />
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function checkTwoWaysAnswer() {
+    const w1a = Number(document.getElementById("w1a").value);
+    const w1b = Number(document.getElementById("w1b").value);
+    const w2a = Number(document.getElementById("w2a").value);
+    const w2b = Number(document.getElementById("w2b").value);
+
+    if (w1a + w1b === 24 && w2a + w2b === 24 && w1a > 0 && w2a > 0 && w1a !== w2a) {
+      avatarMood = "celebrate";
+      speak(modules[currentModIndex].winMsg);
+    } else if (w1a + w1b === 24 && w1a === w2a) {
+      avatarMood = "explain";
+      speak(`Both ways add up to 24, ${STUDENT_NAME}, but make Way 2 DIFFERENT from Way 1! Try 20 + 4 in Way 1, and 10 + 14 in Way 2!`);
+    } else {
+      avatarMood = "explain";
+      speak(`Check your numbers, ${STUDENT_NAME}: in Way 1, 2 Tens is 20 and 4 Ones is 4 (20 + 4). In Way 2, trade 1 Ten for 10 Ones to get 10 + 14!`);
+    }
+  }
+
+  // --- QUIZ CHECK ---
+  function checkQuizAnswer(idx) {
+    const mod = modules[currentModIndex];
+    if (idx === mod.correctIndex) {
+      avatarMood = "celebrate";
+      speak(mod.winMsg);
+    } else {
+      avatarMood = "explain";
+      speak(`Not quite, ${STUDENT_NAME}! Look at the teal Tens and orange Ones numbers above and try again!`);
+    }
+  }
+
+  // --- DIVISION BOARD ---
   function renderDivisionBoard(mod) {
     const used = divCounts.reduce((a, b) => a + b, 0);
     const remaining = mod.totalGems - used;
@@ -648,19 +884,7 @@
     }
   }
 
-  // --- QUIZ CHECK ---
-  function checkQuizAnswer(idx) {
-    const mod = modules[currentModIndex];
-    if (idx === mod.correctIndex) {
-      avatarMood = "celebrate";
-      speak(mod.winMsg);
-    } else {
-      avatarMood = "explain";
-      speak(`Not quite, ${STUDENT_NAME}! Try splitting the numbers into tens and ones first, or click "Explain another way" for a hint.`);
-    }
-  }
-
-  // --- LIVE GEMINI AI Q&A (Updated to gemini-3.5-flash-lite with fallback) ---
+  // --- LIVE GEMINI AI Q&A ---
   async function handleQuestion() {
     const inputEl = document.getElementById("kid-question");
     const question = inputEl.value.trim();
@@ -681,9 +905,9 @@
     Current Lesson Context: ${mod.intro}.
     Rules:
     1. Start your reply by praising her curiosity and using her name (e.g., "Good question, ${STUDENT_NAME}!" or "Great thinking, ${STUDENT_NAME}!").
-    2. Keep answers short (2 to 3 sentences max) so they sound natural when read aloud.
-    3. Use simple concrete analogies (base-10 blocks, ₹10 notes & ₹1 coins, sharing gems, pizza slices).
-    4. Follow IB inquiry philosophy: guide her to understand 'why' rather than just handing over answers.`;
+    2. Keep answers super simple and short (2 to 3 sentences max) so they sound natural when read aloud.
+    3. Use the colour-coded 'T' (Tens, teal) and 'O' (Ones, orange) hats method (starting from the right digit as Ones, and the digit to its left as Tens).
+    4. Guide her step-by-step instead of overwhelming her.`;
 
     const modelsToTry = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-3.8-flash"];
     let lastError = "";
@@ -706,7 +930,7 @@
         const data = await response.json();
         if (data.error) {
           lastError = data.error.message;
-          continue; // Try next available model automatically
+          continue;
         }
 
         const reply = data.candidates[0].content.parts[0].text.replace(/\*/g, "");
